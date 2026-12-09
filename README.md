@@ -694,3 +694,8 @@ Add the project license before publishing if this repository is intended for ope
 ---
 
 Built for [www.mindfuldiabetes.org](https://www.mindfuldiabetes.org/).
+
+
+## MemoVela cookbook collection
+
+The public cookbook collection lives at `/books/`. Update `COOKBOOKS` in `mindful_diabetes/cookbooks.py` to add a title or replace its `None` print-edition URLs when retailer links are ready. Each title specifies its own detail template, so future books can have content appropriate to that book. Add cover and recipe artwork under `static/images/cookbooks/`.

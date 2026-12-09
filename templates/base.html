@@ -73,6 +73,7 @@
                 <strong>Free Health Guides <span>FREE</span></strong>
                 <span>Downloadable and printable guides, worksheets, and checklists.</span>
               </a>
+              <a class="nav-dropdown__item" href="{{ url_for('cookbook_catalog') }}" {% if navigation_state.cookbooks %}aria-current="page"{% endif %}><strong>Cookbook Collection</strong><span>Explore cookbooks made for everyday living.</span></a>
               <a class="nav-dropdown__item" href="{{ url_for('health_tools') }}" {% if navigation_state.health_tools %}aria-current="page"{% endif %} data-track-event="content_cta_click" data-track-category="content" data-track-label="Health Tools" data-track-id="nav_health_tools" data-track-position="header-dropdown" data-track-destination="{{ url_for('health_tools') }}">
                 <strong>Health Tools</strong>
                 <span>Simple tools and trusted resources to help you make informed health decisions.</span>
@@ -140,6 +141,7 @@
                     <strong>Free Health Guides <span>FREE</span></strong>
                     <span>Downloadable PDFs, worksheets, and checklists.</span>
                   </a>
+                  <a href="{{ url_for('cookbook_catalog') }}" {% if navigation_state.cookbooks %}aria-current="page"{% endif %}><strong>Cookbook Collection</strong><span>Explore cookbooks for everyday living.</span></a>
                   <a href="{{ url_for('health_tools') }}" {% if navigation_state.health_tools %}aria-current="page"{% endif %} data-track-event="content_cta_click" data-track-category="content" data-track-label="Health Tools" data-track-id="nav_health_tools_mobile" data-track-position="mobile-header" data-track-destination="{{ url_for('health_tools') }}">
                     <strong>Health Tools</strong>
                     <span>Simple tools for informed health decisions.</span>
@@ -213,6 +215,7 @@
           <a href="{{ url_for('home') }}">Home</a>
           <a href="{{ url_for('guide') }}">Pathways to Wellness</a>
           <a href="{{ url_for('free_guides') }}">Free Health Guides</a>
+          <a href="{{ url_for('cookbook_catalog') }}">Cookbook Collection</a>
           <a href="{{ url_for('research') }}">Research &amp; Updates</a>
           <a href="{{ url_for('page_detail', slug='sponsors') }}">Sponsors</a>
           <a href="{{ url_for('pages_index') }}">All Pages</a>

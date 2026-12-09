@@ -21,6 +21,7 @@ from urllib.request import Request, urlopen
 from flask import Flask, abort, jsonify, redirect, render_template, request, session, url_for
 from markupsafe import Markup, escape
 
+from mindful_diabetes.cookbooks import COOKBOOKS
 from mindful_diabetes import cms
 from mindful_diabetes import analytics
 from mindful_diabetes import memovela_sync
@@ -758,6 +759,17 @@ def create_app(test_config=None):
     def research():
         return render_template("research.html", publications=RESEARCH_PUBLICATIONS)
 
+    @app.get("/books/")
+    def cookbook_catalog():
+        return render_template("cookbook_catalog.html", books=COOKBOOKS, site_label="Mindful Diabetes", site_kind="mindful")
+
+    @app.get("/books/<slug>/")
+    def cookbook_detail(slug):
+        book = next((item for item in COOKBOOKS if item["slug"] == slug), None)
+        if not book:
+            abort(404)
+        return render_template(book["template"], book=book, site_label="Mindful Diabetes", site_kind="mindful")
+
     @app.get("/health-tools/")
     def health_tools():
         tool_post_slugs = [
@@ -1198,6 +1210,8 @@ def create_app(test_config=None):
     def sitemap():
         extra_pages = [
             {"canonical_path": "/past-articles/", "modified": None},
+            {"canonical_path": "/books/", "modified": None},
+            *[{"canonical_path": f"/books/{book['slug']}/", "modified": None} for book in COOKBOOKS],
             health_tools_search_item(content),
             research_search_item(),
             volunteer_search_item(),
@@ -3638,12 +3652,13 @@ def navigation_state_for_request(content):
         "research": endpoint == "research",
         "free_guides": endpoint in {"free_guides", "free_guide_detail", "free_guides_no_slash", "free_guide_detail_no_slash"} or path.startswith("/free-guides"),
         "health_tools": endpoint == "health_tools",
+        "cookbooks": endpoint in {"cookbook_catalog", "cookbook_detail"},
         "sponsors": is_page and slug == "sponsors",
         "donation": is_page and slug == "donation",
     }
     if state["pathways"] or state["research"]:
         state["section"] = "learn"
-    elif state["free_guides"] or state["health_tools"]:
+    elif state["free_guides"] or state["health_tools"] or state["cookbooks"]:
         state["section"] = "resources"
     elif state["sponsors"] or state["donation"]:
         state["section"] = "about_support"
