@@ -53,7 +53,11 @@
             <a class="button-secondary button-secondary--light" href="#article">Read the article</a>
           </div>
         </div>
-        {% if post.hero_image %}
+        {% if post.slug == 'diabetic-diets-cookbook-partnership' %}
+          <figure class="article-post-hero__media">
+            {% include '_cookbook_article_art.html' %}
+          </figure>
+        {% elif post.hero_image %}
           <figure class="article-post-hero__media">
             <img src="{{ post.hero_image }}" alt="{{ post.hero_alt or post.title }}" title="{{ post.hero_title or post.title }}" width="{{ post.hero_width or 1448 }}" height="{{ post.hero_height or 1086 }}" loading="eager" fetchpriority="high">
             {% if post.hero_caption %}<figcaption>{{ post.hero_caption }}</figcaption>{% endif %}
@@ -68,9 +72,9 @@
 
     <section id="article" class="article-post-shell">
       <div class="article-post-body">
-        <div class="article-post-body__header">
+        {% if post.slug != 'diabetic-diets-cookbook-partnership' %}<div class="article-post-body__header">
           <h2>{{ post.article_section_title }}</h2>
-        </div>
+        </div>{% endif %}
         <div class="wp-content article-content">
           {{ post.content_html | article_html(post.slug) }}
         </div>

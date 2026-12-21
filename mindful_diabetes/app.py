@@ -3952,7 +3952,7 @@ def strip_imported_attributes(html):
 def clean_article_html(raw_html, paypal_button_id, post_slug=""):
     html = clean_wordpress_html(raw_html, paypal_button_id)
     html = rewrite_article_subscribe_links(html)
-    html = remove_article_media(html)
+    html = remove_article_media(html, preserve_first_image=post_slug == "diabetic-diets-cookbook-partnership")
     html = replace_imported_donation_blocks(html, paypal_button_id)
     html = replace_imported_wellness_tools_blocks(html)
     html = promote_chicago_marathon_figure(html)
@@ -4082,8 +4082,9 @@ def wrap_media_iframes(html):
     return re.sub(r"<iframe\b.*?</iframe>", iframe_wrapper, html, flags=re.IGNORECASE | re.DOTALL)
 
 
-def remove_article_media(html):
-    html = re.sub(r"\s*<img\b[^>]*>\s*", "", html, count=1, flags=re.IGNORECASE | re.DOTALL)
+def remove_article_media(html, preserve_first_image=False):
+    if not preserve_first_image:
+        html = re.sub(r"\s*<img\b[^>]*>\s*", "", html, count=1, flags=re.IGNORECASE | re.DOTALL)
     html = re.sub(
         r"\s*<h[2-4]\b[^>]*>\s*(?:want|prefer)[^<]*listen[^<]*</h[2-4]>\s*",
         "",

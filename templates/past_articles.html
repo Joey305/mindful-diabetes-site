@@ -26,7 +26,7 @@
         <article class="past-article-card">
           <a class="past-article-card__image" href="{{ post.canonical_path }}" aria-label="Read {{ post.title }}">
             {% if post.preview_image_url %}
-              <img src="{{ post.preview_image_url }}" alt="{{ post.preview_image_alt }}" title="{{ post.preview_image_title or post.title }}"{% if post.preview_image_description %} data-description="{{ post.preview_image_description }}"{% endif %}>
+              {% if post.slug == 'diabetic-diets-cookbook-partnership' %}{% include '_cookbook_article_art.html' %}{% else %}<img src="{{ post.preview_image_url }}" alt="{{ post.preview_image_alt }}" title="{{ post.preview_image_title or post.title }}"{% if post.preview_image_description %} data-description="{{ post.preview_image_description }}"{% endif %} loading="lazy" decoding="async">{% endif %}
             {% else %}
               <span aria-hidden="true">MD</span>
             {% endif %}

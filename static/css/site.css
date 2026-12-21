@@ -7337,6 +7337,57 @@ a.article-navigation__link:hover {
   border-radius: 6px;
 }
 
+/* The cover is the original asset; the table scene is decorative. */
+.cookbook-article-art {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  background: #eae4d5 url('/static/images/cookbooks/article-table-background.webp') center / cover no-repeat;
+}
+.article-post-hero__media .cookbook-article-art { border-radius: 6px; }
+.article-post-hero__media .cookbook-article-art img,
+.guide-post-card__image .cookbook-article-art img,
+.past-article-card__image .cookbook-article-art img {
+  display: block;
+  width: auto;
+  height: 82%;
+  max-height: 82%;
+  max-width: 42%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  margin: 0 0 0 20%;
+  border-radius: 1px;
+  background: transparent;
+  box-shadow: 5px 9px 20px rgba(25, 33, 24, .38);
+  transition: none;
+}
+.guide-post-card__image .cookbook-article-art { height: clamp(13.5rem, 18vw, 17rem); aspect-ratio: auto; }
+.past-article-card__image .cookbook-article-art { height: 100%; }
+.past-article-card:hover .cookbook-article-art img { transform: none; }
+
+/* Food photos are framed for the article, not as full-page book previews. */
+.post-diabetic-diets-cookbook-partnership .article-content .cookbook-food-figure {
+  max-width: 100%;
+  margin: 1.5rem 0 2rem;
+}
+.post-diabetic-diets-cookbook-partnership .article-content .cookbook-food-figure img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: center;
+  margin: 0 0 .65rem;
+  padding: 0;
+  background: #e8e6db;
+  border-radius: 12px;
+}
+
 .article-post-media {
   display: grid;
   width: min(var(--content), calc(100% - 2rem));
