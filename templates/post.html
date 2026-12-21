@@ -24,8 +24,26 @@
             <p class="meta">{{ post.date | date_label }}</p>
           {% endif %}
           <p>{{ post.excerpt_text }}</p>
+          {% if post.slug == "memovela" %}
+          <style>
+            .article-post-hero__copy .cookbook-callout { margin: 1.5rem 0; background: #edf7f1; border-color: #bed9ca; }
+            .article-post-hero__copy .cookbook-callout p:not(.eyebrow) { color: #244639; }
+            .article-post-hero__copy .cookbook-callout .eyebrow { color: #853912; }
+            .article-post-hero__copy .cookbook-callout h2 { color: #153c2b; }
+            .article-post-hero__copy .cookbook-callout .button-primary { width: auto; max-width: 100%; }
+          </style>
+          <div class="article-sidebar-card cookbook-callout">
+            <p class="eyebrow">From the MemoVela community</p>
+            <h2>Explore the Diabetic Diets cookbook</h2>
+            <p>Discover 175 recipes with estimated nutrition information per serving. The book stands on its own, with an optional MemoVela companion.</p>
+            <p>Published and sold by JSM Cooperative in collaboration with Mindful Diabetes Inc. Mindful Diabetes does not sell the book.</p>
+            <a class="button-primary" href="https://jsmcoop.com/books/diabetic-diets-2027/?utm_source=mindfuldiabetes&amp;utm_medium=referral&amp;utm_campaign=cookbook_launch">Explore the cookbook</a>
+          </div>
+          {% endif %}
           <div class="button-row">
-            {% if post.slug == "diabetes-health-jeir-updates" %}
+            {% if post.slug == "diabetic-diets-cookbook-partnership" %}
+              <a class="button-primary" href="https://jsmcoop.com/books/diabetic-diets-2027/?utm_source=mindfuldiabetes&amp;utm_medium=referral&amp;utm_campaign=cookbook_launch" target="_blank" rel="noopener noreferrer">Explore the cookbook</a>
+            {% elif post.slug == "diabetes-health-jeir-updates" %}
               <a class="button-primary" href="https://www.mindfuldiabetes.ai/" target="_blank" rel="noopener" data-track-event="health_tool_click" data-track-category="health_tool" data-track-label="Try JEIR" data-track-id="post-hero-jeir-{{ post.slug }}" data-track-position="article-hero" data-track-content-id="{{ post.id }}" data-track-content-type="post" data-track-article-group="health tools" data-tool-id="jeir" data-tool-name="JEIR" data-tool-slug="jeir" data-tool-destination-type="external" data-track-impression="1">Try JEIR</a>
             {% elif post.slug == "memovela" %}
               <a class="button-primary" href="https://memovela.com" target="_blank" rel="noopener" data-track-event="health_tool_click" data-track-category="health_tool" data-track-label="Try Memovela" data-track-id="post-hero-memovela-{{ post.slug }}" data-track-position="article-hero" data-track-content-id="{{ post.id }}" data-track-content-type="post" data-track-article-group="health tools" data-tool-id="memovela" data-tool-name="Memovela" data-tool-slug="memovela" data-tool-destination-type="external" data-track-impression="1">Try Memovela</a>
@@ -59,6 +77,14 @@
       </div>
 
       <aside class="article-post-sidebar" aria-label="Article actions">
+        {% if post.slug == "diabetic-diets-cookbook-partnership" %}
+        <div class="article-sidebar-card">
+          <p class="eyebrow">The 2027 cookbook</p>
+          <h2>Bring the book to your table</h2>
+          <p>Explore 175 recipes, preview real pages, and compare editions with JSM Cooperative.</p>
+          <a class="button-primary" href="https://jsmcoop.com/books/diabetic-diets-2027/?utm_source=mindfuldiabetes&amp;utm_medium=referral&amp;utm_campaign=cookbook_launch" target="_blank" rel="noopener noreferrer">See the cookbook</a>
+        </div>
+        {% endif %}
         <div class="article-sidebar-card">
           <p class="eyebrow">Tool</p>
           <h2>Explore wellness tools</h2>
