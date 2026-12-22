@@ -7368,6 +7368,45 @@ a.article-navigation__link:hover {
 .past-article-card__image .cookbook-article-art { height: 100%; }
 .past-article-card:hover .cookbook-article-art img { transform: none; }
 
+.cookbook-purchase-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .7rem;
+  margin-top: 1rem;
+}
+.cookbook-purchase-buttons a {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  padding: .7rem 1rem;
+  border: 1px solid #164636;
+  border-radius: 8px;
+  background: #164636;
+  color: #fff !important;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.cookbook-purchase-buttons a:hover { background: #245c48; }
+.cookbook-purchase-buttons a:focus-visible { outline: 3px solid #f2a76d; outline-offset: 3px; }
+.article-sidebar-card .cookbook-purchase-buttons { flex-direction: column; }
+.cookbook-purchase-panel {
+  margin-top: 2rem;
+  padding: clamp(1.4rem, 4vw, 2.2rem);
+  border: 1px solid #c9d9cb;
+  border-radius: 12px;
+  background: #f0f7f1;
+}
+.cookbook-purchase-panel h2 { margin: 0 0 .65rem; }
+.cookbook-purchase-panel > p:not(.eyebrow) { color: #344f41; }
+.cookbook-purchase-panel__more { display: inline-block; margin-top: 1rem; color: #176241; font-weight: 800; }
+@media (max-width: 600px) {
+  .cookbook-purchase-buttons { flex-direction: column; }
+  .cookbook-purchase-buttons a { width: 100%; }
+}
+
 /* Food photos are framed for the article, not as full-page book previews. */
 .post-diabetic-diets-cookbook-partnership .article-content .cookbook-food-figure {
   max-width: 100%;

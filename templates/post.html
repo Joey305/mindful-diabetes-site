@@ -52,6 +52,10 @@
             {% endif %}
             <a class="button-secondary button-secondary--light" href="#article">Read the article</a>
           </div>
+          {% if post.slug == "diabetic-diets-cookbook-partnership" %}
+            {% set cookbook_button_position = 'article-hero' %}
+            {% include '_cookbook_purchase_buttons.html' %}
+          {% endif %}
         </div>
         {% if post.slug == 'diabetic-diets-cookbook-partnership' %}
           <figure class="article-post-hero__media">
@@ -78,6 +82,16 @@
         <div class="wp-content article-content">
           {{ post.content_html | article_html(post.slug) }}
         </div>
+        {% if post.slug == "diabetic-diets-cookbook-partnership" %}
+        <div class="cookbook-purchase-panel">
+          <p class="eyebrow">Choose your edition</p>
+          <h2>Bring new ideas to your table</h2>
+          <p>Choose a print edition on the publisher’s website. Check availability and pricing there.</p>
+          {% set cookbook_button_position = 'article-end' %}
+          {% include '_cookbook_purchase_buttons.html' %}
+          <a class="cookbook-purchase-panel__more" href="https://jsmcoop.com/books/diabetic-diets-2027/?utm_source=mindfuldiabetes&amp;utm_medium=referral&amp;utm_campaign=cookbook_launch" target="_blank" rel="noopener noreferrer">Explore the cookbook and all editions</a>
+        </div>
+        {% endif %}
       </div>
 
       <aside class="article-post-sidebar" aria-label="Article actions">
@@ -87,6 +101,8 @@
           <h2>Bring the book to your table</h2>
           <p>Explore 175 recipes, preview real pages, and compare editions with JSM Cooperative.</p>
           <a class="button-primary" href="https://jsmcoop.com/books/diabetic-diets-2027/?utm_source=mindfuldiabetes&amp;utm_medium=referral&amp;utm_campaign=cookbook_launch" target="_blank" rel="noopener noreferrer">See the cookbook</a>
+          {% set cookbook_button_position = 'article-sidebar' %}
+          {% include '_cookbook_purchase_buttons.html' %}
         </div>
         {% endif %}
         <div class="article-sidebar-card">
