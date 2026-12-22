@@ -400,6 +400,7 @@ def test_jeir_article_uses_pilot_layout():
     assert b"<li>\xc2\xa0</li>" not in response.data
     assert b"<ul></ul>" not in response.data
     assert response.data.count(b'class="article-sidebar-card"') == 4
+    assert response.data.count(b'article-sidebar-card--cookbook') == 1
     assert b"Follow Mindful Diabetes" in response.data
     assert b"social-link--youtube" in response.data
     assert b"social-link--tiktok" in response.data
@@ -768,6 +769,7 @@ def test_every_post_uses_shared_article_template():
         assert response.data.count(b'class="article-post-sidebar"') == 1, post["canonical_path"]
         assert b'class="wp-content article-content"' in response.data, post["canonical_path"]
         assert response.data.count(b'class="article-sidebar-card"') == 4, post["canonical_path"]
+        assert response.data.count(b'article-sidebar-card--cookbook') == 1, post["canonical_path"]
         assert b'action="/subscribe/"' in response.data, post["canonical_path"]
         assert b'class="mobile-blog-subscribe"' in response.data, post["canonical_path"]
         assert f"mobile-blog-newsletter-email-{post['slug']}".encode() in response.data, post["canonical_path"]
@@ -2534,6 +2536,7 @@ def test_cms_posts_include_mobile_blog_subscribe(tmp_path):
 
     assert publish_response.status_code == 200
     assert public_response.status_code == 200
+    assert public_response.data.count(b'article-sidebar-card--cookbook') == 1
     assert b'class="mobile-blog-subscribe"' in public_response.data
     assert b"mobile-blog-newsletter-email-cms-research-post" in public_response.data
     assert b"Stay close to the research" in public_response.data

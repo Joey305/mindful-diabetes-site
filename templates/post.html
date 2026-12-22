@@ -95,16 +95,7 @@
       </div>
 
       <aside class="article-post-sidebar" aria-label="Article actions">
-        {% if post.slug == "diabetic-diets-cookbook-partnership" %}
-        <div class="article-sidebar-card">
-          <p class="eyebrow">The 2027 cookbook</p>
-          <h2>Bring the book to your table</h2>
-          <p>Explore 175 recipes, preview real pages, and compare editions with JSM Cooperative.</p>
-          <a class="button-primary" href="https://jsmcoop.com/books/diabetic-diets-2027/?utm_source=mindfuldiabetes&amp;utm_medium=referral&amp;utm_campaign=cookbook_launch" target="_blank" rel="noopener noreferrer">See the cookbook</a>
-          {% set cookbook_button_position = 'article-sidebar' %}
-          {% include '_cookbook_purchase_buttons.html' %}
-        </div>
-        {% endif %}
+        {% include '_cookbook_sidebar_card.html' %}
         <div class="article-sidebar-card">
           <p class="eyebrow">Tool</p>
           <h2>Explore wellness tools</h2>

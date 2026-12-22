@@ -22,8 +22,13 @@
         <img src="{{ item.featured_image }}" alt="">
       {% endif %}
     </header>
-    <div class="cms-public-blocks">
-      {{ rendered_blocks }}
+    <div class="cms-post-content-layout">
+      <div class="cms-public-blocks">
+        {{ rendered_blocks }}
+      </div>
+      <aside class="cms-post-sidebar" aria-label="Article actions">
+        {% include '_cookbook_sidebar_card.html' %}
+      </aside>
     </div>
   </article>
 

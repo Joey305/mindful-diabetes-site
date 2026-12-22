@@ -1954,6 +1954,17 @@
   gap: 1.25rem;
 }
 
+.cms-post-content-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+.cms-post-sidebar { min-width: 0; }
+@media (max-width: 760px) {
+  .cms-post-content-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
 .cms-block h1,
 .cms-block h2,
 .cms-block h3,
