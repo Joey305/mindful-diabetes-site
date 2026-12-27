@@ -3612,9 +3612,14 @@ def register_memovela_commands(app, content):
         if not marked_posts:
             click.echo("No site-content articles are marked for Memovela sharing.")
             return
+        failures = []
         for item in marked_posts:
             result = memovela_sync.sync_published_post(app.config, item)
             click.echo(f"{item['slug']}: {result['message']}")
+            if result["status"] != "synced":
+                failures.append(item["slug"])
+        if failures:
+            raise click.ClickException(f"Memovela sharing failed for: {', '.join(failures)}")
 
 
 def title_for_request(content, endpoint, view_args):
