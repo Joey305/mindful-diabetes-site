@@ -1,4 +1,5 @@
 from mindful_diabetes import create_app
+from mindful_diabetes.memovela_sync import resource_payload
 
 
 def test_cookbook_is_selected_for_memovela():
@@ -6,6 +7,10 @@ def test_cookbook_is_selected_for_memovela():
     post = app.config["CONTENT"].posts_by_slug["diabetic-diets-cookbook-partnership"]
     assert post["memovela_sync"] is True
     assert post["memovela_resource_blurb"]
+    payload = resource_payload(post, "https://mindfuldiabetes.org")
+    assert "JSM Cooperative Corporation" in payload["resource"]["blurb"]
+    assert [link["title"] for link in payload["resource"]["links"]] == ["Order your hardcover", "Order your paperback"]
+    assert [link["url"].split("format=")[-1] for link in payload["resource"]["links"]] == ["hardcover", "paperback"]
 
 
 def test_release_sync_reports_failures(monkeypatch):

@@ -29,9 +29,11 @@ def resource_payload(item, site_base_url):
     image_url = item.get("og_image") or item.get("hero_image") or ""
     if image_url.startswith("/"):
         image_url = f"{site_base_url.rstrip('/')}{image_url}"
-    version = hashlib.sha256(
-        f"memovela-image-refresh-2026-11-19|{item['title']}|{resource_blurb(item)}|{source_url}|{image_url}|{item.get('modified') or item.get('date') or ''}".encode("utf-8")
-    ).hexdigest()[:16]
+    links = item.get("memovela_resource_links") or []
+    version_material = f"memovela-image-refresh-2026-11-19|{item['title']}|{resource_blurb(item)}|{source_url}|{image_url}|{item.get('modified') or item.get('date') or ''}"
+    if links:
+        version_material += "|" + json.dumps(links, sort_keys=True, ensure_ascii=False)
+    version = hashlib.sha256(version_material.encode("utf-8")).hexdigest()[:16]
     return {
         "event": "mindful_diabetes.resource.upserted",
         "version": 1,
@@ -47,6 +49,7 @@ def resource_payload(item, site_base_url):
             "tags": [RESOURCE_TAG, "mindful-diabetes"],
             "source": {"name": SOURCE_NAME, "url": site_base_url.rstrip("/")},
             "destination": {"vela": "global", "owner": "Dr. J"},
+            "links": links,
         },
     }
 
