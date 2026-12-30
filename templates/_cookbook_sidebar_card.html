@@ -1,10 +1,6 @@
 <div class="article-sidebar-card article-sidebar-card--cookbook">
-  <p class="eyebrow">The 2027 cookbook</p>
+  <p class="eyebrow">The {{ current_cookbook.year }} cookbook</p>
   <h2>Bring the book to your table</h2>
-  <p>Explore 175 recipes and discover the cookbook we created with our publishing partner, JSM Cooperative Corporation.</p>
-  <a class="button-primary" href="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the Diabetic Diets cookbook" data-track-id="article-sidebar-cookbook-details" data-track-position="article-sidebar" data-track-destination="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}">See the cookbook</a>
-  {% if post is defined and post.slug == "diabetic-diets-cookbook-partnership" %}
-    {% set cookbook_button_position = 'article-sidebar' %}
-    {% include '_cookbook_purchase_buttons.html' %}
-  {% endif %}
+  <p>Explore {{ current_cookbook.recipe_count }} recipes and discover the cookbook we created with our publishing partner, JSM Cooperative Corporation.</p>
+  <a class="button-primary" href="{{ url_for('cookbook_detail', slug=current_cookbook.slug) }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the cookbook" data-track-id="article-sidebar-cookbook-details" data-track-position="article-sidebar" data-track-destination="{{ url_for('cookbook_detail', slug=current_cookbook.slug) }}">See the cookbook</a>
 </div>

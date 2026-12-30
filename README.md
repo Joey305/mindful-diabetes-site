@@ -298,6 +298,10 @@ Environment variable reference:
 | `TURNSTILE_SECRET_KEY` | Optional | Private Cloudflare Turnstile secret key for server verification |
 | `CONTENT_PATH` | Optional | Overrides the default `flask_content_seed.json` location |
 
+### Featuring a new cookbook edition
+
+In `mindful_diabetes/cookbooks.py`, add an edition to `COOKBOOKS` using the existing entry as a guide. Set its slug, year, edition, recipe and chapter counts, cover, publisher URL, `paperback_url`, `hardcover_url`, optional Kindle URL, recipe previews, and food photos. Upload the matching images and verify the links and edition-specific claims. Set `CURRENT_COOKBOOK_SLUG` to the new slug to update shared article features, sidebars, homepage, Mindful Plate feature, and their order buttons. Keep the old entry to preserve its detail page and historical announcement. Review the detail template's companion and publisher language for the new edition before publishing; do not assume an unreleased book has identical features.
+
 Important: `.env` is intentionally ignored by Git. Do not commit real Mailchimp keys, private tokens, database dumps, or local backups.
 
 ---

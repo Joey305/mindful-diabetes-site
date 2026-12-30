@@ -82,8 +82,8 @@
       <div class="free-guide-sidebar-card">
         <p class="eyebrow">More ideas for your table</p>
         <h2>Meet the Diabetic Diets cookbook</h2>
-        <p>Keep exploring with 175 recipes created with our publishing partner, JSM Cooperative Corporation. The Mindful Plate guide remains free.</p>
-        <a class="free-guide-related-link" href="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the Diabetic Diets cookbook" data-track-id="mindful-plate-cookbook-details" data-track-position="mindful-plate-sidebar" data-track-destination="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}">Preview the cookbook →</a>
+        <p>Keep exploring with {{ current_cookbook.recipe_count }} recipes created with our publishing partner, JSM Cooperative Corporation. The Mindful Plate guide remains free.</p>
+        <a class="free-guide-related-link" href="{{ url_for('cookbook_detail', slug=current_cookbook.slug) }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the Diabetic Diets cookbook" data-track-id="mindful-plate-cookbook-details" data-track-position="mindful-plate-sidebar" data-track-destination="{{ url_for('cookbook_detail', slug=current_cookbook.slug) }}">Preview the cookbook →</a>
         {% set cookbook_button_position = 'mindful-plate-sidebar' %}
         {% include '_cookbook_purchase_buttons.html' %}
         <small>Published and sold by JSM Cooperative. Proceeds Mindful Diabetes receives support our nonprofit programs.</small>

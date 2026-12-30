@@ -7413,7 +7413,13 @@ a.article-navigation__link:hover {
 .cookbook-purchase-panel h2 { margin: 0 0 .65rem; }
 .cookbook-purchase-panel > p:not(.eyebrow) { color: #344f41; }
 .cookbook-purchase-panel__more { display: inline-block; margin-top: 1rem; color: #176241; font-weight: 800; }
+.cookbook-article-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, 170px); gap: 1.5rem; align-items: center; margin: 2rem 0; padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid #c9d9cb; border-radius: 12px; background: #f0f7f1; }
+.cookbook-article-feature h2 { margin: 0 0 .6rem; }
+.cookbook-article-feature img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.cookbook-article-feature small { color: #344f41; }
 @media (max-width: 600px) {
+  .cookbook-article-feature { grid-template-columns: 1fr; }
+  .cookbook-article-feature img { max-width: 140px; }
   .cookbook-purchase-buttons { flex-direction: column; }
   .cookbook-purchase-buttons a { width: 100%; }
 }

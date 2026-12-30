@@ -21,7 +21,7 @@ from urllib.request import Request, urlopen
 from flask import Flask, abort, jsonify, redirect, render_template, request, session, url_for
 from markupsafe import Markup, escape
 
-from mindful_diabetes.cookbooks import COOKBOOKS
+from mindful_diabetes.cookbooks import ARTICLE_COOKBOOK_INTROS, COOKBOOKS, CURRENT_COOKBOOK_SLUG
 from mindful_diabetes import cms
 from mindful_diabetes import analytics
 from mindful_diabetes import memovela_sync
@@ -471,6 +471,9 @@ def create_app(test_config=None):
     def inject_site_data():
         return {
             "nav_pages": content.nav_pages,
+            "current_cookbook": next(book for book in COOKBOOKS if book["slug"] == CURRENT_COOKBOOK_SLUG),
+            "cookbooks_by_slug": {book["slug"]: book for book in COOKBOOKS},
+            "article_cookbook_intros": ARTICLE_COOKBOOK_INTROS,
             "navigation_state": navigation_state_for_request(content),
             "paypal_button_id": app.config["PAYPAL_HOSTED_BUTTON_ID"],
             "site_description": app.config["SITE_DESCRIPTION"],

@@ -1,0 +1,11 @@
+<section class="cookbook-article-feature" aria-label="Cookbook recommendation">
+  <div>
+    <p class="eyebrow">More inspiration for your table</p>
+    <h2>Good food, made for real life</h2>
+    <p>{{ article_cookbook_intros[cookbook_article_slug] }}</p>
+    <p>Explore <em>{{ current_cookbook.title }}</em>, our {{ current_cookbook.edition }} cookbook with {{ current_cookbook.recipe_count }} recipes, published by our partner JSM Cooperative Corporation in collaboration with Mindful Diabetes.</p>
+    <a class="button-primary" href="{{ url_for('cookbook_detail', slug=current_cookbook.slug) }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the cookbook" data-track-id="article-inline-cookbook-{{ cookbook_article_slug }}" data-track-position="article-inline">Explore the cookbook</a>
+    <p><small>Published and sold by JSM Cooperative. Mindful Diabetes does not sell the book.</small></p>
+  </div>
+  <a href="{{ url_for('cookbook_detail', slug=current_cookbook.slug) }}" aria-label="Explore {{ current_cookbook.title }}, {{ current_cookbook.edition }}"><img src="{{ url_for('static', filename=current_cookbook.cover) }}" alt="{{ current_cookbook.title }}, {{ current_cookbook.edition }} cookbook cover" loading="lazy" width="1000" height="1333"></a>
+</section>

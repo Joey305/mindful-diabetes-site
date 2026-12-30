@@ -14,6 +14,7 @@
 {% block body_class %}post-view post-pilot post-{{ post.slug }}{% endblock %}
 
 {% block content %}
+  {% if post.slug == 'diabetic-diets-cookbook-partnership' %}{% set cookbook_purchase_book = cookbooks_by_slug['diabetic-diets-2027'] %}{% endif %}
   <article class="article-post">
     <section class="article-post-hero">
       <div class="article-post-hero__inner">
@@ -35,9 +36,9 @@
           <div class="article-sidebar-card cookbook-callout">
             <p class="eyebrow">From the MemoVela community</p>
             <h2>Explore the Diabetic Diets cookbook</h2>
-            <p>Discover 175 recipes with estimated nutrition information per serving. The book stands on its own, with an optional MemoVela companion.</p>
+            <p>Discover {{ current_cookbook.recipe_count }} recipes with estimated nutrition information per serving. The book stands on its own, with an optional MemoVela companion.</p>
             <p>Published and sold by JSM Cooperative in collaboration with Mindful Diabetes Inc. Mindful Diabetes does not sell the book.</p>
-            <a class="button-primary" href="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the Diabetic Diets cookbook" data-track-id="memovela-article-cookbook" data-track-position="memovela-article-hero" data-track-destination="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}">Explore the cookbook</a>
+            <a class="button-primary" href="{{ url_for('cookbook_detail', slug=current_cookbook.slug) }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the Diabetic Diets cookbook" data-track-id="memovela-article-cookbook" data-track-position="memovela-article-hero" data-track-destination="{{ url_for('cookbook_detail', slug=current_cookbook.slug) }}">Explore the cookbook</a>
           </div>
           {% endif %}
           <div class="button-row">
@@ -83,6 +84,10 @@
         <div class="wp-content article-content">
           {{ post.content_html | article_html(post.slug) }}
         </div>
+        {% if post.slug in article_cookbook_intros %}
+          {% set cookbook_article_slug = post.slug %}
+          {% include '_cookbook_article_feature.html' %}
+        {% endif %}
         {% if post.slug == "diabetic-diets-cookbook-partnership" %}
         <div class="cookbook-purchase-panel">
           <p class="eyebrow">Choose your edition</p>

@@ -25,6 +25,10 @@
     <div class="cms-post-content-layout">
       <div class="cms-public-blocks">
         {{ rendered_blocks }}
+        {% if item.slug in article_cookbook_intros %}
+          {% set cookbook_article_slug = item.slug %}
+          {% include '_cookbook_article_feature.html' %}
+        {% endif %}
       </div>
       <aside class="cms-post-sidebar" aria-label="Article actions">
         {% include '_cookbook_sidebar_card.html' %}
