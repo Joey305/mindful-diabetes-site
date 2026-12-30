@@ -1,4 +1,4 @@
-# Add future titles here with their own detail template. Fill in print URLs when available.
+# Add future titles here with their own detail template.
 COOKBOOKS = [
     {
         "slug": "diabetic-diets-2027",
@@ -8,7 +8,7 @@ COOKBOOKS = [
         "subtitle": "175 Delicious Recipes for Balanced Everyday Eating",
         "cover": "images/cookbooks/diabetic-diets-cover.webp",
         "kindle_url": "https://www.amazon.com/dp/B0HV9R8RF3",
-        "paperback_url": None,
-        "hardcover_url": None,
+        "paperback_url": "https://jsmcoop.com/books/diabetic-diets-2027/preorder/?format=paperback&utm_source=mindfuldiabetes&utm_medium=referral&utm_campaign=cookbook_launch&utm_content=cookbook_detail",
+        "hardcover_url": "https://jsmcoop.com/books/diabetic-diets-2027/preorder/?format=hardcover&utm_source=mindfuldiabetes&utm_medium=referral&utm_campaign=cookbook_launch&utm_content=cookbook_detail",
     },
 ]

@@ -14,11 +14,37 @@
           <a class="button-primary" href="{{ url_for('page_detail', slug='donation') }}" data-track-event="donation_cta_click" data-track-category="donation" data-track-label="Join Our Cause" data-track-id="home-hero-donation" data-track-position="hero" data-track-campaign-id="general-support" data-track-impression="1">Join Our Cause</a>
           <a class="button-secondary button-secondary--light" href="#story">Learn More</a>
           <a class="button-secondary button-secondary--light" href="{{ url_for('free_guides') }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Free Guides" data-track-id="home-hero-free-guides" data-track-position="hero" data-track-destination="{{ url_for('free_guides') }}">Free Guides</a>
+          <a class="button-secondary button-secondary--light" href="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the Diabetic Diets Cookbook" data-track-id="home-hero-cookbook" data-track-position="home-hero" data-track-destination="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}">Explore the Cookbook</a>
         </div>
       </div>
       <div class="home-hero__media" aria-hidden="true">
         <img src="{{ url_for('static', filename='uploads/2023/08/Frame-1707478567.png') }}" alt="">
       </div>
+    </div>
+  </section>
+
+  <section class="fundraiser-section" aria-labelledby="cookbook-feature-heading">
+    <div class="fundraiser-section__shine" aria-hidden="true"></div>
+    <div class="fundraiser-grid">
+      <div class="fundraiser-copy">
+        <p class="eyebrow">Introducing Diabetic Diets</p>
+        <h2 id="cookbook-feature-heading">Good food belongs at every table.</h2>
+        <p class="fundraiser-copy__lead">From busy mornings to cozy dinners, discover 175 recipes for real kitchens and the people you share them with.</p>
+        <p>Created with our longtime publishing partner, <strong>JSM Cooperative Corporation</strong>, <em>Diabetic Diets</em> brings fresh ideas to everyday meals. Proceeds Mindful Diabetes receives from this collaboration support our nonprofit programs, including diabetes education, prevention tools, and research.</p>
+        <div class="fundraiser-highlights" aria-label="Cookbook highlights">
+          <span>175 recipes</span>
+          <span>Estimated nutrition per serving</span>
+          <span>Optional MemoVela companion</span>
+        </div>
+        {% set cookbook_button_position = 'home-feature' %}
+        {% include '_cookbook_purchase_buttons.html' %}
+        <p><a href="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the Diabetic Diets cookbook" data-track-id="home-feature-cookbook-details" data-track-position="home-feature" data-track-destination="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}">Preview recipes and explore the cookbook →</a></p>
+        <small>JSM Cooperative publishes and sells the cookbook. Mindful Diabetes is its nonprofit collaborator.</small>
+      </div>
+      <a class="fundraiser-book" href="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Preview the Diabetic Diets cookbook" data-track-id="home-feature-cookbook-cover" data-track-position="home-feature" data-track-destination="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}">
+        <span class="fundraiser-book__badge">2027 cookbook</span>
+        <img src="{{ url_for('static', filename='images/cookbooks/diabetic-diets-cover.webp') }}" alt="Diabetic Diets: 175 Delicious Recipes for Balanced Everyday Eating cookbook cover" width="1000" height="1333" loading="lazy" decoding="async">
+      </a>
     </div>
   </section>
 
@@ -55,30 +81,6 @@
     </div>
   </section>
 
-  <section class="fundraiser-section" aria-labelledby="fundraiser-heading">
-    <div class="fundraiser-section__shine" aria-hidden="true"></div>
-    <div class="fundraiser-grid">
-      <div class="fundraiser-copy">
-        <p class="eyebrow">Featured fundraiser</p>
-        <h2 id="fundraiser-heading">Turn a story into prevention research.</h2>
-        <p class="fundraiser-copy__lead">Buy <strong>The Man in the Ballcap</strong> by the <a href="https://jsmcoop.com" target="_blank" rel="noopener">JSM Cooperative</a> and help support Mindful Diabetes Inc. education, tools, and research at the junction of Type II and Type III diabetes.</p>
-        <div class="fundraiser-highlights" aria-label="Fundraiser highlights">
-          <span>100% of sales donated</span>
-          <span>Supports prevention education</span>
-          <span>Community-powered research</span>
-        </div>
-        <div class="button-row fundraiser-actions">
-          <a class="button-primary" href="https://www.amazon.com/Man-Ballcap-JSM-Cooperative-ebook/dp/B0CPKTVMYX/" target="_blank" rel="noopener">Get the book</a>
-          <a class="button-secondary" href="https://jsmcoop.com" target="_blank" rel="noopener">Visit JSM Cooperative</a>
-        </div>
-      </div>
-      <a class="fundraiser-book" href="https://a.co/d/dNzqc6h" target="_blank" rel="noopener">
-        <span class="fundraiser-book__badge">Book fundraiser</span>
-        <img src="{{ url_for('static', filename='uploads/2023/12/Release-6-791x1024.png') }}" alt="The Man in the Ballcap book cover">
-      </a>
-    </div>
-  </section>
-
   <section class="wellness-tools-section" aria-labelledby="wellness-tools-heading">
     <div class="section-heading">
       <p class="eyebrow">Wellness tools</p>
@@ -93,6 +95,7 @@
           <p class="eyebrow">Daily wellness tracker</p>
           <h3>Memovela for metabolic and brain health</h3>
           <p>Memovela helps people build small, repeatable habits around movement, meals, sleep, hydration, and daily check-ins.</p>
+          <p>Cooking from <em>Diabetic Diets</em>? Explore the book and its optional MemoVela companion for another way to connect recipes with everyday routines.</p>
           {% if memovela_post %}
             <p>{{ memovela_post.excerpt_text }}</p>
           {% endif %}
@@ -101,6 +104,7 @@
             {% if memovela_post %}
               <a class="button-secondary" href="{{ memovela_post.canonical_path }}">Read the article</a>
             {% endif %}
+            <a class="button-secondary" href="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the Diabetic Diets cookbook" data-track-id="home-memovela-cookbook" data-track-position="home-memovela" data-track-destination="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}">Explore the cookbook</a>
           </div>
         </div>
       </article>

@@ -277,11 +277,37 @@ def test_homepage_restores_key_original_sections():
     assert response.data.count(b'class="mission-card"') == 3
     assert b"https://www.youtube.com/embed/ixqrtPd0E7s" in response.data
     assert b"https://memovela.com" in response.data
-    assert b"Featured fundraiser" in response.data
-    assert b"Turn a story into prevention research." in response.data
-    assert b"100% of sales donated" in response.data
+    assert b"Good food belongs at every table." in response.data
+    assert b"JSM Cooperative Corporation" in response.data
+    assert b"100% of sales donated" not in response.data
+    assert b"The Man in the Ballcap" not in response.data
+    assert b'cookbook-hardcover-home-feature' in response.data
+    assert b'cookbook-paperback-home-feature' in response.data
+    assert response.data.index(b'cookbook-feature-heading') < response.data.index(b'class="mission-tier"')
     assert b'class="post-card guide-post-card home-post-card"' in response.data
     assert first_post["preview_image_url"].encode() in response.data
+
+
+def test_cookbook_promotion_has_order_links_across_key_pages():
+    app = create_app({"TESTING": True})
+    client = app.test_client()
+    for path in ("/", "/books/diabetic-diets-2027/", "/diabetic-diets-cookbook-partnership/", "/free-guides/mindful-plate/"):
+        response = client.get(path)
+        assert response.status_code == 200, path
+        assert b'preorder/?format=hardcover' in response.data, path
+        assert b'preorder/?format=paperback' in response.data, path
+        assert b'data-track-event="content_cta_click"' in response.data, path
+
+    detail = client.get("/books/diabetic-diets-2027/").data
+    assert b'Order your paperback' in detail
+    assert b'Order your hardcover' in detail
+    assert b'View Kindle on Amazon' in detail
+    assert b'Retailer link to be added' not in detail
+    assert b'View Paperback on Amazon' not in detail
+
+    guide = client.get("/free-guides/mindful-plate/").data
+    assert b'The Mindful Plate guide remains free' in guide
+    assert b'cookbook-hardcover-mindful-plate-sidebar' in guide
 
 
 def test_guide_paginates_posts_nine_at_a_time():

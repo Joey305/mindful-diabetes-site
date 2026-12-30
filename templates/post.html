@@ -37,7 +37,7 @@
             <h2>Explore the Diabetic Diets cookbook</h2>
             <p>Discover 175 recipes with estimated nutrition information per serving. The book stands on its own, with an optional MemoVela companion.</p>
             <p>Published and sold by JSM Cooperative in collaboration with Mindful Diabetes Inc. Mindful Diabetes does not sell the book.</p>
-            <a class="button-primary" href="https://jsmcoop.com/books/diabetic-diets-2027/?utm_source=mindfuldiabetes&amp;utm_medium=referral&amp;utm_campaign=cookbook_launch">Explore the cookbook</a>
+            <a class="button-primary" href="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}" data-track-event="content_cta_click" data-track-category="content" data-track-label="Explore the Diabetic Diets cookbook" data-track-id="memovela-article-cookbook" data-track-position="memovela-article-hero" data-track-destination="{{ url_for('cookbook_detail', slug='diabetic-diets-2027') }}">Explore the cookbook</a>
           </div>
           {% endif %}
           <div class="button-row">
